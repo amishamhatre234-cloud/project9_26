@@ -1,0 +1,65 @@
+<html>
+<head>
+     <title>
+      BMI  Calculator  App by kamal sir 
+</title>
+<style>
+   *{font-size:40px;   text-align:center;    font-family:Cambria;}
+             body{background-color:lightyellow;}
+              .nav {background-color:black;}
+               .nav a {color:white;    text-decoration:none;   margin:5%;}
+h2{border:solid; width:70%;  margin:auto;  padding:1%;}
+.btn{width:20%;   margin:1;}
+</style>
+</head>
+<body>
+     <div class = "nav">
+     <a href = "index.html">Home</a>
+     <a href = "converter.html"Converter </a>
+      <a href = "aboutus.html">AboutUs</a>
+</div>
+
+<h1>  Height Converter </h1>
+ <form onsubmit = "convert(event)">
+     <label> Feet </label>
+      <input type = "number" step = "0.01"   id = "id_feet"
+        placeholder = "Feet"/>
+         <br/><br/>
+           <label> Inches </label>
+   <input type = "number" step = "0.01"   id = "id_inches"
+        placeholder = "inches"/>
+<br/><br/>
+           <input type = "submit" value = "Convert"/>
+            </form>
+<h2 id = "id_msg"></h2>
+          <script>
+    function convert(event)
+{
+         event.preventDefault();
+   let feet = document.getElementById("id_feet");
+   let inches = document.getElementById("id_inches");
+   let msg = document.getElementById("id_msg");
+   
+   if(feet.value === "")
+{
+         alert("please enter feet");
+             msg.textContent = "";
+            feet.focus();
+            return;
+}
+ if(inches.value ==="")
+{
+         alert("please enter inches");
+             msg.textContent = "";
+            inches.focus();
+            return;
+}
+
+   let f = parseFloat(feet.value);
+ let i = parseFloat(inches.value);
+let ans = ((f*12) + i)*0.0254;
+msg.textContent = ans;
+}
+</script>
+</body>
+</html>
